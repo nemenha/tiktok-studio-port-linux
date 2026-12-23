@@ -1,0 +1,42 @@
+{
+  "name": "tiktok-studio-linux",
+  "version": "0.1.0",
+  "description": "Unofficial Linux desktop wrapper for TikTok Studio",
+  "main": "src/main.cjs",
+  "desktopName": "io.github.tiktok-studio-linux.desktop",
+  "author": "TikTok Studio Linux contributors",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage",
+    "dist:all": "electron-builder --linux AppImage --x64 --arm64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.tiktok-studio-linux.desktop",
+    "productName": "TikTok Studio",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "AudioVideo",
+      "syncDesktopName": true,
+      "icon": "assets/icon.png",
+      "artifactName": "tiktok-studio-${version}-${arch}.${ext}",
+      "maintainer": "TikTok Studio Linux contributors",
+      "synopsis": "TikTok Studio desktop web app"
+    }
+  }
+}
